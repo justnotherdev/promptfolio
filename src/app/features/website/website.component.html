@@ -54,13 +54,13 @@
             <div class="home__container container grid">
                 <div class="home__content grid">
                     <div class="home__social">
-                        <a href="https://www.linkedin.com/" target="_blank" class="home__social-icon">
+                        <a href="https://www.linkedin.com/in/justanotherdev" target="_blank" class="home__social-icon">
                             <i class="uil uil-linkedin-alt"></i>
                         </a>
-                        <a href="https://www.github.com/" target="_blank" class="home__social-icon">
+                        <a href="https://github.com/justnotherdev" target="_blank" class="home__social-icon">
                             <i class="uil uil-github-alt"></i>
                         </a>
-                        <a href="https://www.instagram.com/" target="_blank" class="home__social-icon">
+                        <a href="https://www.instagram.com/justnotherdev" target="_blank" class="home__social-icon">
                             <i class="uil uil-instagram"></i>
                         </a>
                     </div>
@@ -85,12 +85,12 @@
                         </div>
                     </div>
                 </div>
-                <div class="home__scroll">
-                    <a href="" class="home__scroll-button button--flex">
+                <div class="home__scroll" (click)="scrollToElement(contactme)">
+                    <div class="home__scroll-button button--flex">
                         <i class="uil uil-mouse-alt home__scroll-mouse"></i>
                         <span class="home__scroll-name">Scroll down</span>
                         <i class="uil uil-arrow-down home__scroll-arrow"></i>
-                    </a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -349,13 +349,7 @@
                     <app-tab title="Work" icon="uil-briefcase-alt" class="qualification__sections">
                         <div class="qualification__content">
                             <div class="qualification__data">
-                                <div></div>
-
-                                <div>
-                                    <span class="qualification__rounder"></span>
-                                    <span class="qualification__line "></span>
-                                </div>
-
+                                
                                 <div>
                                     <h3 class="qualification__title">Co-Founder</h3>
                                     <span class="qualification__subtitle">PetPal - Peru</span>
@@ -364,15 +358,39 @@
                                         2023 - Present
                                     </div>
                                 </div>
+
+                                <div>
+                                    <span class="qualification__rounder"></span>
+                                    <span class="qualification__line "></span>
+                                </div>
                     
                             </div>
                             <div class="qualification__data">
+                                <div></div>
+
+                                <div>
+                                    <span class="qualification__rounder"></span>
+                                    <span class="qualification__line "></span>
+                                </div>
+
                                 <div>
                                     <h3 class="qualification__title">Software Development Specialist II</h3>
                                     <span class="qualification__subtitle">SAP - Peru</span>
                                     <div class="qualification__calendar">
                                         <i class="uil uil-calender"></i>
                                         2021 - Present
+                                    </div>
+                                </div>
+                    
+                            </div>
+                            <div class="qualification__data">
+                                <div>
+                                    
+                                    <h3 class="qualification__title">Solution Assistant (SAP BTP Consultant)</h3>
+                                    <span class="qualification__subtitle">NTT One Data - Peru</span>
+                                    <div class="qualification__calendar">
+                                        <i class="uil uil-calender"></i>
+                                        2019 - 2021
                                     </div>
                                 </div>
                                 <div>
@@ -385,36 +403,20 @@
 
                                 <div>
                                     <span class="qualification__rounder"></span>
-                                    <span class="qualification__line "></span>
+                                    <!-- <span class="qualification__line "></span> -->
                                 </div>
-
-                                <div>
-                                    <h3 class="qualification__title">Software Engineer</h3>
-                                    <span class="qualification__subtitle">NTT One Data - Peru</span>
-                                    <div class="qualification__calendar">
-                                        <i class="uil uil-calender"></i>
-                                        2019 - 2021
-                                    </div>
-                                </div>
-
-                            </div>
-                            <div class="qualification__data">
 
                                 <div>
                                     <h3 class="qualification__title">Mobile Engineer</h3>
-                                    <span class="qualification__subtitle">SmartBook - Peru</span>
+                                    <span class="qualification__subtitle">Smartbook App - Peru</span>
                                     <div class="qualification__calendar">
                                         <i class="uil uil-calender"></i>
                                         2018 - 2019
                                     </div>
                                 </div>
 
-                                <div>
-                                    <span class="qualification__rounder"></span>
-                                    <!-- <span class="qualification__line "></span> -->
-                                </div>
-
                             </div>
+                          
                         </div>
                     </app-tab>
                     <app-tab title='Education' icon="uil-graduation-cap" class="qualification__sections">
@@ -549,7 +551,7 @@
                 </div>
 
                 <ul class="footer__links">
-                    <li>
+                    <!-- <li>
                         <div class="footer__link">Qualification</div>
                     </li>
                     <li>
@@ -557,21 +559,20 @@
                     </li>
                     <li>
                         <div class="footer__link">Contactme</div>
-                    </li>
+                    </li> -->
 
                 </ul>
 
                 <div class="footer__socials">
-                    <a href="" target="_blank" class="footer__social">
-                        <i class="uil uil-facebook-f"></i>
-                    </a>
-                    <a href="" target="_blank" class="footer__social">
-                        <i class="uil uil-instagram-alt"></i>
-                    </a>
-                    <a href="" target="_blank" class="footer__social">
+                    <a href="https://www.linkedin.com/in/justanotherdev" target="_blank" class="footer__social">
                         <i class="uil uil-linkedin"></i>
                     </a>
-
+                    <a href="https://github.com/justnotherdev" target="_blank" class="footer__social">
+                        <i class="uil uil-github-alt"></i>
+                    </a>
+                    <a href="https://www.instagram.com/justnotherdev" target="_blank" class="footer__social">
+                        <i class="uil uil-instagram-alt"></i>
+                    </a>
                 </div>
             </div>
             <p class="footer__copy">&#169; JustAnotherDev. All rights reserved.</p>
