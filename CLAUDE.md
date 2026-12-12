@@ -2,7 +2,7 @@
 
 ## What this project is
 
-Sebastian Garcia's personal portfolio at justanotherdev.com. Angular 16 SPA with two modes: a retro terminal (`/terminal`) and a GUI portfolio (`/me`). Synthwave/Tron dark aesthetic. Deployed to Firebase Hosting via GitHub Actions.
+Sebastian Garcia's personal portfolio at justanotherdev.com. Angular 21 SPA with two modes: a retro terminal (`/terminal`) and a GUI portfolio (`/me`). Synthwave/Tron dark aesthetic. Deployed to Firebase Hosting via GitHub Actions.
 
 ## Owner
 
@@ -28,7 +28,7 @@ Mobile breakpoints use `max-width: 767px`. Some rules need `!important` to overr
 
 ## Deploy
 
-Push to `main` → GitHub Actions builds (`npm run build -- --configuration production`) → deploys to Firebase Hosting (`promptfolio-8f3b5`). Firebase public dir is `dist/browser` (Angular 16+ outputs here, not `dist/`).
+Push to `main` → GitHub Actions builds (`npm run build -- --configuration production`) → deploys to Firebase Hosting (`promptfolio-8f3b5`). Firebase public dir is `dist/browser` (Angular 15+ outputs here, not `dist/`).
 
 ## Angular module
 

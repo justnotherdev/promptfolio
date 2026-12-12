@@ -4,7 +4,7 @@ Personal portfolio for Sebastian Garcia ([@justnotherdev](https://github.com/jus
 
 ## Stack
 
-- **Angular 16** — single-page app with two modes
+- **Angular 21** — single-page app with two modes
 - **Firebase Hosting** — deployed via GitHub Actions on push to `main`
 - **SCSS** — custom design system (CSS variables, no framework)
 
