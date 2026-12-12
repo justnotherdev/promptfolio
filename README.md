@@ -1,27 +1,52 @@
 # Promptfolio
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.1.6.
+Personal portfolio for Sebastian Garcia ([@justnotherdev](https://github.com/justnotherdev)) — live at [justanotherdev.com](https://www.justanotherdev.com).
 
-## Development server
+## Stack
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- **Angular 16** — single-page app with two modes
+- **Firebase Hosting** — deployed via GitHub Actions on push to `main`
+- **SCSS** — custom design system (CSS variables, no framework)
 
-## Code scaffolding
+## Modes
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- `/me` — GUI portfolio: about, skills, experience timeline, projects carousel, certs, beyond engineering
+- `/terminal` — fake Linux terminal with commands (`help`, `about`, `launch`)
 
-## Build
+## Dev
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+```bash
+npm install
+npm start          # serves on http://localhost:4200
+npm run build      # production build to dist/browser/
+```
 
-## Running unit tests
+## Deploy
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Automatic on push to `main` via `.github/workflows/deploy.yml`. Requires `FIREBASE_SERVICE_ACCOUNT` secret in GitHub repo settings.
 
-## Running end-to-end tests
+Manual deploy:
+```bash
+npm run build
+npx firebase deploy --only hosting
+```
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## Project structure
 
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+```
+src/
+  app/
+    features/
+      website/          # GUI portfolio (WebsiteComponent + sub-components)
+        components/
+          carousel/     # Drag-follow card carousel (desktop + mobile)
+          proj-card/    # Desktop project card
+          proj-card-mobile/  # Mobile project card
+          accordion/    # Skills accordion
+          tab/          # Tab switcher
+      terminal/         # Fake terminal (TerminalComponent)
+  assets/images/        # All local images (certs, logos, project previews)
+  index.html            # SEO meta, JSON-LD schema, OG/Twitter tags
+  robots.txt
+  sitemap.xml
+```

@@ -19,7 +19,7 @@ export class WebsiteComponent implements OnInit, AfterViewInit {
       title: "Promptfolio",
       category: "PERSONAL PROJECT",
       desc: "My personal corner of the internet, inspired by retro computing aesthetics.",
-      image: "https://raw.githubusercontent.com/justnotherdev/promptfolio/main/images/promptfolio.png",
+      image: "assets/images/promptfolio-preview.png",
       repo: "https://github.com/justnotherdev/promptfolio",
     },
     {
