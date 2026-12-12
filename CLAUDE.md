@@ -40,6 +40,7 @@ Both `ProjCardComponent` and `ProjCardMobileComponent` are declared in `src/app/
 
 ## What NOT to do
 
+- Never push to remote without explicit confirmation from Sebastian
 - Don't touch `.angular/cache` — build cache, not source
 - Don't add comments explaining what code does — only add comments for non-obvious WHY
 - Don't add abstractions or helpers that aren't needed by an explicit request
