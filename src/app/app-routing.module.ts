@@ -8,7 +8,7 @@ const routes: Routes = [
   { path: 'terminal', component: TerminalComponent },
   { path: 'me', component: WebsiteComponent, },
   { path: '', redirectTo: '/terminal', pathMatch: 'full' },
-  { path: '**', redirectTo: '/terminal', }
+  { path: '**', component: NotFoundComponent }
 ];
 
 @NgModule({

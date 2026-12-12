@@ -1,0 +1,17 @@
+<div class="proj-card__body">
+    <span class="proj-card__category">{{slide.category}}</span>
+    <h3 class="proj-card__title">{{slide.title}}</h3>
+    <p class="proj-card__desc">{{slide.desc}}</p>
+    <div class="proj-card__actions" *ngIf="slide.site || slide.repo">
+        <div *ngIf="slide.site" class="button" (click)="openUrl(slide.site!)">
+            Website <i class="uil uil-link button__icon"></i>
+        </div>
+        <div *ngIf="slide.repo" class="button" (click)="openUrl(slide.repo!)">
+            Source <i class="uil uil-code-branch button__icon"></i>
+        </div>
+    </div>
+</div>
+
+<div class="proj-card__img-wrap">
+    <img [src]="slide.image" class="proj-card__img" [alt]="slide.title" />
+</div>

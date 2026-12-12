@@ -1,6 +1,5 @@
 import * as bin from './bin'
 
-export const commandExists = (command: string) => {
-    const commands = ["clear", ...Object.keys(bin)];
-    return commands.indexOf(command.split(' ')[0]) !== -1;
-}
+const commandSet = new Set(["clear", ...Object.keys(bin)]);
+
+export const commandExists = (command: string) => commandSet.has(command.split(' ')[0]);

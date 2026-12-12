@@ -1,12 +1,14 @@
-import { Injectable, OnInit } from '@angular/core';
+import { Injectable } from '@angular/core';
 import * as bin from '../utils/bin';
 import { PrevCommand } from '../model/prev-command';
+import { Subject } from 'rxjs';
 
 @Injectable()
 export class HistoryService {
     history: Array<PrevCommand> = [];
     record: string = '';
     lastCommandIndex: number = 0;
+    historyUpdated = new Subject<void>();
 
     getLastCommandIndex() {
         return this.lastCommandIndex;
@@ -27,6 +29,7 @@ export class HistoryService {
             command: this.record.split(' ').slice(1).join(' '),
             output,
         });
+        this.historyUpdated.next();
     }
 
     clearHistory() {
@@ -55,10 +58,10 @@ export class HistoryService {
 
                 } else {
                     try {
-                        const output = await Object.create(bin)[cmd](args);
+                        const output = await (bin as any)[cmd](args);
                         this.updateHistory(output);
                     } catch (error) {
-                        this.updateHistory('paso un error');
+                        this.updateHistory('an error occurred');
                     }
                 }
         }

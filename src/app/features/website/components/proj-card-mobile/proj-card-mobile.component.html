@@ -1,0 +1,18 @@
+<div class="mobile-card__body" [class.no-actions]="!slide.site && !slide.repo">
+    <span class="mobile-card__category">{{slide.category}}</span>
+    <h3 class="mobile-card__title">{{slide.title}}</h3>
+    <p class="mobile-card__desc">{{slide.desc}}</p>
+</div>
+
+<div class="mobile-card__img-wrap">
+    <img [src]="slide.image" class="mobile-card__img" [alt]="slide.title" />
+</div>
+
+<div class="mobile-card__actions" *ngIf="slide.site || slide.repo">
+    <div *ngIf="slide.site" class="button" (click)="openUrl(slide.site!)">
+        Website <i class="uil uil-link button__icon"></i>
+    </div>
+    <div *ngIf="slide.repo" class="button" (click)="openUrl(slide.repo!)">
+        Source <i class="uil uil-code-branch button__icon"></i>
+    </div>
+</div>

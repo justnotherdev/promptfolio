@@ -1,45 +1,52 @@
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit, AfterViewInit, ViewChild, ElementRef } from '@angular/core';
 
 @Component({
+  standalone: false,
   selector: 'app-website',
   templateUrl: './website.component.html',
   styleUrls: ['./website.component.scss']
 })
-export class WebsiteComponent implements OnInit {
+export class WebsiteComponent implements OnInit, AfterViewInit {
   scrolled = false;
+  expandedRole: string | null = 'sde1';
+  activeProject = 0;
   CHAR_DURATION = 1 / 20;
   TIMEOUT_DURATION = 0.75;
   EFFECT_COLOR = "#FFFFFF";
 
-  public slides = [
+  public slides: { title: string; desc: string; image: string; repo?: string; site?: string; category: string }[] = [
     {
       title: "Promptfolio",
-      desc: "Personal website designed with a SynthWave style, inspired on Tron Legacy Movie.\n Shows a brief introduction to myself and a couple of projects and interest.",
+      category: "PERSONAL PROJECT",
+      desc: "My personal corner of the internet, inspired by retro computing aesthetics.",
       image: "https://raw.githubusercontent.com/justnotherdev/promptfolio/main/images/promptfolio.png",
-      // site: "https://www.justanotherdev.com/terminal",
       repo: "https://github.com/justnotherdev/promptfolio",
     },
     {
-      title: "CoPilot",
-      desc: "Mobile App that allows to improve the interaction with your motorcycle. It provides several tools for remote engine start, monitoring, GPS tracking and diagnostics. (Currently under development)",
-      image: "https://raw.githubusercontent.com/justnotherdev/promptfolio/main/images/copilot-app.png",
-      repo: "https://github.com/justnotherdev/copilot-app",
-      // site: "sitio",
+      title: "Jenkins Mobile Client",
+      category: "MOBILE DEVELOPMENT",
+      desc: "Responsive PWA for interacting with Jenkins CI/CD pipelines from any device.",
+      image: "https://www.svgrepo.com/show/508699/landscape-placeholder.svg",
+    },
+    {
+      title: "Arqueros del Mar",
+      category: "FULL-STACK & AUTOMATION",
+      desc: "Landing page for an archery sports club in Lima - bookings, classes, and community.",
+      site: "https://arquerosdelmar.com.pe/",
+      image: "assets/images/arqueros-del-mar.jpg",
     },
     {
       title: "PetPal",
-      desc: "App that helps users find a pet or give one up for adoption. It features a Tinder-like interaction to streamline the adoption flow. (Currently under development)",
+      category: "MOBILE DEVELOPMENT",
+      desc: "App that helps users find a pet or give one up for adoption. Features a Tinder-like interaction to streamline the adoption flow.",
       image: "https://www.svgrepo.com/show/508699/landscape-placeholder.svg",
-      // repo: "repo",
-      // site: "sitio",
     },
-    // {
-    // title: "Let's Shoot",
-    // desc: "App for archers!. Allow users to challenge other archers for a quick competition. Other features on the app are archer profile, current local, region and global rankings, equipment profiles, and more.",
-    // image: "https://www.svgrepo.com/show/508699/landscape-placeholder.svg",
-    // repo: "repo",
-    // site: "sitio",
-    // },
+    {
+      title: "Arqueros del Mar AI Assistant",
+      category: "AI INTEGRATION",
+      desc: "WhatsApp chatbot for Arqueros del Mar built with n8n and OpenAI - handles member queries, class info, and bookings via natural language.",
+      image: "https://www.svgrepo.com/show/508699/landscape-placeholder.svg",
+    },
   ];
 
 
@@ -48,14 +55,14 @@ export class WebsiteComponent implements OnInit {
   private qualTabs: NodeListOf<HTMLElement> | null = null;
 
   ngOnInit(): void {
-    const decodes = document.querySelectorAll('.decode') as NodeListOf<HTMLInputElement>;
-    let CHAR_DURATION = 1 / 20;
-    let TIMEOUT_DURATION = 0.75;
-    decodes.forEach((d) => this.animate(d));
     this.navMenu = document.getElementById('nav-menu');
     this.navLink = document.querySelectorAll('.nav__link');
     this.qualTabs = document.querySelectorAll('.qualification__button');
+  }
 
+  ngAfterViewInit(): void {
+    const decodes = document.querySelectorAll('.decode') as NodeListOf<HTMLInputElement>;
+    decodes.forEach((d) => this.animate(d));
   }
 
   @HostListener('window:scroll', ['$event'])
@@ -67,10 +74,115 @@ export class WebsiteComponent implements OnInit {
     }
   }
 
+  animating = false;
+  direction: 'next' | 'prev' = 'next';
+  swipeDx = 0;
+  private swipeStartX = 0;
+  private swipeStartY = 0;
+  private swipeActive = false;
+  private swipeAxis: 'x' | 'y' | null = null;
+  @ViewChild('projTrack') projTrack!: ElementRef<HTMLDivElement>;
+
+  onPointerDown(e: PointerEvent) {
+    if (e.pointerType !== 'touch') return;
+    this.swipeStartX = e.clientX;
+    this.swipeStartY = e.clientY;
+    this.swipeActive = true;
+    this.swipeAxis = null;
+    this.swipeDx = 0;
+    this.projTrack.nativeElement.setPointerCapture(e.pointerId);
+  }
+
+  onPointerMove(e: PointerEvent) {
+    if (!this.swipeActive || e.pointerType !== 'touch') return;
+    const dx = e.clientX - this.swipeStartX;
+    const dy = e.clientY - this.swipeStartY;
+
+    if (!this.swipeAxis) {
+      if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
+        this.swipeAxis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      }
+      return;
+    }
+
+    if (this.swipeAxis === 'x') this.swipeDx = dx;
+  }
+
+  onPointerUp(e: PointerEvent) {
+    if (!this.swipeActive || e.pointerType !== 'touch') return;
+    const dx = e.clientX - this.swipeStartX;
+    this.swipeActive = false;
+    this.swipeDx = 0;
+
+    if (this.swipeAxis === 'x' && Math.abs(dx) > 60) {
+      dx < 0 ? this.nextProject() : this.prevProject();
+    }
+    this.swipeAxis = null;
+  }
+
+  getActiveCardStyle(): object {
+    if (!this.swipeActive || this.swipeAxis !== 'x' || this.swipeDx === 0) return {};
+    return { transform: `translateX(${this.swipeDx}px)`, transition: 'none' };
+  }
+
+  isMobile(): boolean {
+    return window.innerWidth < 768;
+  }
+
+  getDeckStyle(i: number): object {
+    if (!this.isMobile()) return {};
+    const total = this.slides.length;
+    const active = this.activeProject;
+    const pos = (i - active + total) % total; // 0=top, 1=behind1, 2=behind2, ...
+
+    if (pos === 0) {
+      if (this.swipeActive && this.swipeAxis === 'x' && this.swipeDx !== 0) {
+        const rotate = this.swipeDx * 0.05;
+        return { transform: `translateX(${this.swipeDx}px) rotate(${rotate}deg)`, transition: 'none', zIndex: 5, opacity: 1 };
+      }
+      return { transform: 'translateX(0) rotate(0deg) scale(1)', zIndex: 5, opacity: 1 };
+    }
+    if (pos === 1) return { transform: 'translateX(8px) translateY(8px) scale(0.97)', zIndex: 4, opacity: 1 };
+    if (pos === 2) return { transform: 'translateX(14px) translateY(14px) scale(0.94)', zIndex: 3, opacity: 1 };
+    return { opacity: 0, zIndex: 0, pointerEvents: 'none' };
+  }
+
+  nextProject() {
+    if (this.animating) return;
+    this.animating = true;
+    this.direction = 'next';
+    this.activeProject = (this.activeProject + 1) % this.slides.length;
+    setTimeout(() => this.animating = false, 400);
+  }
+
+  prevProject() {
+    if (this.animating) return;
+    this.animating = true;
+    this.direction = 'prev';
+    this.activeProject = (this.activeProject - 1 + this.slides.length) % this.slides.length;
+    setTimeout(() => this.animating = false, 400);
+  }
+
+  getCardClass(i: number): object {
+    const total = this.slides.length;
+    const active = this.activeProject;
+    const prev = (active - 1 + total) % total;
+    const next = (active + 1) % total;
+    return {
+      'proj__card--active': i === active,
+      'proj__card--prev':   i === prev,
+      'proj__card--next':   i === next,
+      'proj__card--hidden': i !== active && i !== prev && i !== next,
+    };
+  }
+
+  toggleRole(role: string) {
+    this.expandedRole = this.expandedRole === role ? null : role;
+  }
+
   showSkill(event: any) {
     let skillTab: HTMLElement = event.currentTarget.parentElement;
     let skillTabClasses = skillTab.classList;
-    console.log(skillTabClasses)
 
     if (skillTabClasses.contains("skills__open")) {
       skillTabClasses.replace("skills__open", "skills__close");
@@ -88,26 +200,21 @@ export class WebsiteComponent implements OnInit {
   }
 
   scrollToElement($element: HTMLElement): void {
-    console.log($element);
     $element.scrollIntoView({ behavior: "smooth", block: "start", inline: "nearest" });
     this.hideMenu()
   }
 
   openExternalUrl(url: string) {
-    console.log(url);
     window.open(url, '_blank')
   }
 
 
 
   animate = (elem: any) => {
-    // let elem = e.target;
     elem.style.animation = "";
 
-    let text = elem.innerText;
+    let text = elem.textContent;
 
-    // elem.style.backgroundColor = this.EFFECT_COLOR;
-    // elem.style.color = "#000000";
     elem.style.pointerEvents = "none";
     elem.style.animation = `colorChangeAnimation ${this.CHAR_DURATION * text.length + this.TIMEOUT_DURATION}s cubic-bezier(0.7, 0, 0.84, 0)`;
     elem.style.animationDelay = "0.1s"
@@ -118,7 +225,7 @@ export class WebsiteComponent implements OnInit {
       newText.push(this.randChar());
     }
 
-    elem.innerHTML = newText.join("");
+    elem.textContent = newText.join("");
 
     let i = 0;
     let int = setInterval(() => {
@@ -146,12 +253,11 @@ export class WebsiteComponent implements OnInit {
       let tim = setTimeout(() => {
         if (p == 1) {
           clearTimeout(tim);
-          // elem.style.backgroundColor = "##112240";
           elem.style.color = this.EFFECT_COLOR;
           elem.style.pointerEvents = "auto";
         }
         let upText = t.join("");
-        elem.innerHTML = upText;
+        elem.textContent = upText;
       }, p * this.TIMEOUT_DURATION * 1000);
       i++;
 

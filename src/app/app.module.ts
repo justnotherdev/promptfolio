@@ -16,6 +16,8 @@ import { TabComponent } from './features/website/components/tab/tab.component';
 import { TabsComponent } from './features/website/components/tab/tabs.component';
 import { AccordionComponent } from './features/website/components/accordion/accordion.component';
 import { CarouselComponent } from './features/website/components/carousel/carousel.component';
+import { ProjCardComponent } from './features/website/components/proj-card/proj-card.component';
+import { ProjCardMobileComponent } from './features/website/components/proj-card-mobile/proj-card-mobile.component';
 
 @NgModule({
   declarations: [
@@ -31,6 +33,8 @@ import { CarouselComponent } from './features/website/components/carousel/carous
     TabComponent,
     AccordionComponent,
     CarouselComponent,
+    ProjCardComponent,
+    ProjCardMobileComponent,
   ],
   imports: [
     BrowserModule,

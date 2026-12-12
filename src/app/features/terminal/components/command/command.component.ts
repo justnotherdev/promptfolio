@@ -5,6 +5,7 @@ import { handleTabCompletion } from '../../utils/tab-completion';
 import { Router } from '@angular/router'
 
 @Component({
+  standalone: false,
     selector: 'app-command',
     templateUrl: './command.component.html',
     styleUrls: ['./command.component.scss']
@@ -38,7 +39,6 @@ export class CommandLineComponent implements DoCheck {
         if (event.key === 'c' && event.ctrlKey) {
             event.preventDefault();
             this.setValue('');
-            this.input
             this._service.updateHistory('');
             this._service.setLastCommandIndex(0);
         }
@@ -53,7 +53,7 @@ export class CommandLineComponent implements DoCheck {
             handleTabCompletion(this.command, this.setValue);
         }
 
-        if (event.key === 'Enter' || event.code === '13') {
+        if (event.key === 'Enter') {
             let executedCommand = this.command;
             event.preventDefault();
             this._service.setLastCommandIndex(0);
@@ -90,6 +90,10 @@ export class CommandLineComponent implements DoCheck {
                 this.setValue('');
             }
         }
+    }
+
+    focus() {
+        this.input?.nativeElement.focus();
     }
 
     commandExits = commandExists;

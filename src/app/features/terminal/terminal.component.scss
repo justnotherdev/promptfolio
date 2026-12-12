@@ -1,7 +1,7 @@
 .screen {
     color: var(--tertiary-color);
-    padding: .5rem !important; 
-    height: 100%;
+    padding: .5rem !important;
+    height: 100vh;
     width: 100%;
 
     align-items: center;
@@ -19,6 +19,7 @@
     border-width: 3px;
     border-radius: .25rem;
     border-color: var(--tertiary-color);
+    animation: poweron 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .terminal {
@@ -45,6 +46,17 @@
     animation: shutdown 0.5s cubic-bezier(0.755, 0.05, 0.855, 0.06) forwards;
 }
 
+@media screen and (max-width: 768px) {
+    .window {
+        width: 95%;
+        height: 90vh;
+    }
+
+    .command-line {
+        font-size: 11px;
+    }
+}
+
 @keyframes shutdown {
     0% {
         transform: scaleY(1) scaleX(1);
@@ -57,5 +69,22 @@
     100% {
         transform: scaleY(0) scaleX(0);
         opacity: 0;
+    }
+}
+
+@keyframes poweron {
+    0% {
+        transform: scaleX(0) scaleY(0);
+        opacity: 0;
+    }
+
+    30% {
+        transform: scaleX(1) scaleY(0.01);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scaleX(1) scaleY(1);
+        opacity: 1;
     }
 }
