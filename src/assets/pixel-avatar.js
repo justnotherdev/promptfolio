@@ -133,6 +133,7 @@
       scheduleBlink();
     }
 
+
     function onMotionPreferenceChange() {
       cancelAnimations();
       centerEyes();
@@ -150,6 +151,7 @@
     reducedMotion.addEventListener("change", onMotionPreferenceChange, { signal });
 
     scheduleBlink();
+    scheduleWink();
 
     const cleanup = () => {
       disposed = true;
