@@ -205,6 +205,11 @@ img {
     margin-bottom: var(--mb-0-5);
 }
 
+.tag-punct {
+    color: var(--color-accent-dim);
+    opacity: 0.6;
+}
+
 .home__title {
     font-size: var(--big-font-size);
     font-weight: var(--font-semi-bold);
@@ -222,7 +227,7 @@ img {
 }
 
 .home__description {
-    color: var(--color-text-2);
+    color: var(--color-text);
     font-size: var(--text-base);
     line-height: 1.7;
     margin-bottom: var(--space-4);
@@ -231,7 +236,15 @@ img {
 .home__location {
     font-size: var(--text-sm);
     color: var(--color-text);
+    margin-bottom: var(--space-2);
+}
+
+.home__location:last-of-type {
     margin-bottom: var(--space-8);
+}
+
+.home__next-icon {
+    margin-right: 0.3em;
 }
 
 .home__actions {
@@ -266,6 +279,11 @@ img {
 
 .pixel-avatar {
     animation: avatarDecode 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+    transition: box-shadow var(--transition-slow);
+}
+
+.pixel-avatar:hover {
+    box-shadow: 0 0 0 2px var(--color-accent), 0 0 16px 2px rgba(188, 233, 244, 0.15);
 }
 
 @keyframes avatarDecode {

@@ -17,7 +17,7 @@
                     </li>
                     <li class="nav__item">
                         <div class="nav__link decode" (click)="scrollToElement(qualification); hideMenu()">
-                            <i class="uil uil-briefcase-alt nav__icon"></i> Qualification
+                            <i class="uil uil-briefcase-alt nav__icon"></i> Experience
                         </div>
                     </li>
                     <li class="nav__item">
@@ -54,15 +54,18 @@
             <div class="home__container container">
                 <div class="home__body">
                     <div class="home__text">
-                        <h3 class="home__greet decode">{{"\<h3> Hello there \<\/h3>"}}</h3>
+                        <h3 class="home__greet decode"><span class="tag-punct">&lt;h3&gt;</span> Hello there <span class="tag-punct">&lt;/h3&gt;</span></h3>
                         <h1 class="home__title decode">I'm Sebs</h1>
-                        <h2 class="home__role decode">{{"\<h2> Senior DevOps Engineer \<\/h2>"}}</h2>
+                        <h2 class="home__role decode"><span class="tag-punct">&lt;h2&gt;</span> Senior DevOps Engineer <span class="tag-punct">&lt;/h2&gt;</span></h2>
                         <p class="home__description">
-                            I build systems that scale, pipelines that deliver, and infrastructure that lets you sleep at night. Passionate about automation, distributed systems, and making complex problems simpler. Currently exploring the engineering behind AI and MLOps.
+                            I build systems that scale, pipelines that deliver, and infrastructure that lets you sleep at night. Passionate about automation, distributed systems, and making complex problems simpler. Currently exploring the engineering behind AI, with a focus on MLOps.
                         </p>
                         <p class="home__location font-mono">
                             <span class="text-muted">Currently at </span><span class="text-accent">SAP</span>
                             <span class="text-muted"> · Based in</span> Lima, Peru
+                        </p>
+                        <p class="home__location font-mono">
+                            <i class="uil uil-plane-departure text-accent home__next-icon"></i> <span class="text-muted">Next chapter:</span> Canada 🇨🇦
                         </p>
                     </div>
                     <div class="home__img-wrap">
