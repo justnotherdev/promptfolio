@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit, AfterViewInit, ViewChild, ElementRef } from '@angular/core';
+import { Component, HostListener, OnInit, AfterViewInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
 
 @Component({
   standalone: false,
@@ -6,7 +6,7 @@ import { Component, HostListener, OnInit, AfterViewInit, ViewChild, ElementRef }
   templateUrl: './website.component.html',
   styleUrls: ['./website.component.scss']
 })
-export class WebsiteComponent implements OnInit, AfterViewInit {
+export class WebsiteComponent implements OnInit, AfterViewInit, OnDestroy {
   scrolled = false;
   expandedRole: string | null = 'sde1';
   activeProject = 0;
@@ -63,6 +63,13 @@ export class WebsiteComponent implements OnInit, AfterViewInit {
   ngAfterViewInit(): void {
     const decodes = document.querySelectorAll('.decode') as NodeListOf<HTMLInputElement>;
     decodes.forEach((d) => this.animate(d));
+    if (this.avatarBtn?.nativeElement && (window as any).mountPixelAvatar) {
+      this._destroyAvatar = (window as any).mountPixelAvatar(this.avatarBtn.nativeElement);
+    }
+  }
+
+  ngOnDestroy(): void {
+    this._destroyAvatar?.();
   }
 
   @HostListener('window:scroll', ['$event'])
@@ -82,6 +89,8 @@ export class WebsiteComponent implements OnInit, AfterViewInit {
   private swipeActive = false;
   private swipeAxis: 'x' | 'y' | null = null;
   @ViewChild('projTrack') projTrack!: ElementRef<HTMLDivElement>;
+  @ViewChild('avatarBtn') avatarBtn!: ElementRef<HTMLButtonElement>;
+  private _destroyAvatar?: () => void;
 
   onPointerDown(e: PointerEvent) {
     if (e.pointerType !== 'touch') return;

@@ -36,9 +36,12 @@
               "src/sitemap.xml"
             ],
             "styles": [
-              "src/styles.scss"
+              "src/styles.scss",
+              "src/assets/pixel-avatar.css"
             ],
-            "scripts": []
+            "scripts": [
+              "src/assets/pixel-avatar.js"
+            ]
           },
           "configurations": {
             "production": {

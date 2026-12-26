@@ -1,0 +1,80 @@
+/* Designed for this package's 1254×1254 mod-cut profile_image.png. */
+.pixel-avatar {
+  display: inline-block;
+  vertical-align: middle;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  line-height: 0;
+  cursor: pointer;
+  border-radius: 12px;
+  -webkit-tap-highlight-color: transparent;
+}
+.pixel-avatar:focus-visible {
+  outline: 2px solid #64aaff;
+  outline-offset: 4px;
+}
+.pixel-avatar__surface {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: inherit;
+  --avatar-x: 0%;
+  --avatar-y: 0%;
+}
+.pixel-avatar__surface > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+/* Cover just the original sclera/pupil area with skin. The upper
+   eyelid, glasses and blue corner reflections stay in the source image. */
+.pixel-avatar__mask,
+.pixel-avatar__eye-opening {
+  position: absolute;
+  pointer-events: none;
+}
+.pixel-avatar__mask {
+  top: 53.81%;
+  width: 11.33%;
+  height: 3.22%;
+  background: #f5c4ab;
+}
+.pixel-avatar__mask--left { left: 31.26%; }
+.pixel-avatar__mask--right { left: 57.96%; width: 11.12%; }
+.pixel-avatar__eye-opening {
+  top: 53.83%;
+  width: 11.08%;
+  height: 3.11%;
+  overflow: hidden;
+  background: #f7e9e3;
+  transform-origin: center bottom;
+}
+.pixel-avatar__eye-opening--left { left: 31.34%; }
+.pixel-avatar__eye-opening--right { left: 57.98%; }
+/* Preserve the new small downward step at the outer right eyelid. */
+.pixel-avatar__mask--right,
+.pixel-avatar__eye-opening--right {
+  clip-path: polygon(0 0, 66% 0, 66% 14%, 100% 14%, 100% 100%, 0 100%);
+}
+.pixel-avatar__pupil {
+  position: absolute;
+  display: block;
+  width: 44.6%;
+  height: 100%;
+  left: 50%;
+  top: 50%;
+  background: #23110b;
+  transform: translate(
+    calc(-50% + var(--avatar-x)),
+    calc(-50% + var(--avatar-y))
+  );
+  transition: transform 95ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pixel-avatar__pupil { transition: none; }
+}
