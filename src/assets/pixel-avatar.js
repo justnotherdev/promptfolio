@@ -84,14 +84,14 @@
             { transform: "scaleY(1)", offset: 1 }
           ]
         : [
-            { transform: "scaleY(1)", offset: 0 },
-            { transform: "scaleY(0)", offset: 0.28 },
-            { transform: "scaleY(0)", offset: 0.46 },
+            { transform: "scaleY(1)", offset: 0,    easing: "ease-out" },
+            { transform: "scaleY(0)", offset: 0.28, easing: "linear" },
+            { transform: "scaleY(0)", offset: 0.46, easing: "ease-in" },
             { transform: "scaleY(1)", offset: 1 }
           ];
       active = targets.map(eye => eye.animate(frames, {
         duration,
-        easing: gentle ? "linear" : "ease-in-out"
+        easing: "linear"
       }));
     }
 
@@ -108,7 +108,28 @@
     }
 
     function wink() {
-      animateEyes([eyes[1]], 360);
+      cancelAnimations();
+      if (reducedMotion.matches) { animateEyes([eyes[1]], 360); scheduleBlink(); return; }
+      const duration = 360 + (Math.random() - 0.5) * 80;
+      // Winking eye: fast close, hold, slow stretch-pop open.
+      const winkFrames = [
+        { transform: "scaleY(1) translateY(0)",    offset: 0,    easing: "ease-out" },
+        { transform: "scaleY(0) translateY(3%)",   offset: 0.22, easing: "linear" },
+        { transform: "scaleY(0) translateY(3%)",   offset: 0.48, easing: "ease-in" },
+        { transform: "scaleY(1.15) translateY(0)", offset: 0.78, easing: "ease-out" },
+        { transform: "scaleY(1) translateY(0)",    offset: 1 }
+      ];
+      // Other eye: sympathetic squint — narrows slightly as the wink closes.
+      const squintFrames = [
+        { transform: "scaleY(1)",    offset: 0,    easing: "ease-out" },
+        { transform: "scaleY(0.78)", offset: 0.3,  easing: "ease-in-out" },
+        { transform: "scaleY(1)",    offset: 0.75, easing: "ease-out" },
+        { transform: "scaleY(1)",    offset: 1 }
+      ];
+      active = [
+        eyes[1].animate(winkFrames, { duration, easing: "linear" }),
+        eyes[0].animate(squintFrames, { duration, easing: "linear" })
+      ];
       scheduleBlink();
     }
 
